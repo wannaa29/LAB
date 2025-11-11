@@ -1,4 +1,4 @@
-*/__pychace__
-*/migrations
+*/__pychace__/
+*/migrations/
 */__init__.py
 *.db
