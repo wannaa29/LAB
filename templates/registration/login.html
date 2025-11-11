@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h2>Halaman Login</h2>
+    <form method="post">
+        {% csrf_token %} <!-- Wajib untuk keamanan Django -->
+        {{ form.as_p }} <!-- Menampilkan form login sebagai paragraf -->
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

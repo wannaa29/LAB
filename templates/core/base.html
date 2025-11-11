@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ judul }}</title>
+    <!-- Nanti bisa tambah CSS di sini -->
+</head>
+<body>
+    <header>
+        <h1>{{ judul }}</h1>
+    </header>
+    <main>
+        {% if user.is_authenticated %}
+            <p>Selamat datang, {{ user.username }}!</p>
+            
+            {% if user.is_superuser %}
+                <nav>
+                    <a href="{% url 'register-user' %}">Register User</a> |
+                    <a href="{% url 'list-user' %}">List User</a>
+                </nav>
+            {% else %}
+                <p>Anda bukan superadmin. Menu terbatas.</p>
+            {% endif %}
+
+            <br><br>
+            <a href="{% url 'logout' %}">Logout</a>
+
+        {% else %}
+            <!-- Tampilan untuk pengguna yang belum login -->
+            <p>Selamat datang di sistem WANN BASE.</p>
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+
+{% block content %} <!-- Perlu sedikit modifikasi di base.html untuk ini, tapi untuk sederhananya kita buat saja dulu -->
+<h2>Daftar User</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Superadmin?</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.is_superuser|yesno:"Ya,Tidak" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Belum ada user terdaftar.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<br>
+<a href="{% url 'base-view' %}">Kembali ke Beranda</a>
+{% endblock %}
